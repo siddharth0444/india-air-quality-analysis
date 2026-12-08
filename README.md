@@ -78,6 +78,22 @@ Lockdown effect = (D / C) ÷ (B / A) − 1. This removes any 2020-vs-2019 differ
 - **10–16 cities per pollutant**: enough for a clear direction, not for precise national figures.
 - **Diwali estimates are lower bounds.** Lingering festival smoke in days +4…+7 raises the baseline.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A[("CPCB daily data<br/>26 cities · 2015–2020")] --> B["Cleaning<br/>known sensor faults · impossible values"]
+    B --> C["Coverage checks<br/>keep cities with enough data"]
+    C --> D["Lockdown analysis<br/>difference-in-differences"]
+    D --> E["Weekly block bootstrap<br/>+ 6 sensitivity checks"]
+    C --> F["Diwali event study<br/>two-sided baseline"]
+    C --> G["Seasonal profiles<br/>monthly PM2.5"]
+    E --> H[("Figures and tables")]
+    F --> H
+    G --> H
+    H --> I["Reproducible notebooks"]
+```
+
 ## Project structure
 
 ```text
